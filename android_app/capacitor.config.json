@@ -1,0 +1,9 @@
+{
+  "appId": "com.local.nasheedplayer",
+  "appName": "مشغل الأناشيد",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

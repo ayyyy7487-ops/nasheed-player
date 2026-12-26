@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مشغل الأناشيد المحلي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>مشغل الأناشيد المحلي</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="library">مكتبتي (بدون نت)</button>
+      <button class="tab-btn" data-tab="search">البحث والتنزيل</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- تبويب المكتبة المحلية -->
+    <section id="tab-library" class="tab-panel active">
+      <div class="toolbar">
+        <input id="libSearch" type="search" placeholder="ابحث في مكتبتك..." />
+        <select id="sortSelect">
+          <option value="date">الأحدث</option>
+          <option value="name">الاسم</option>
+          <option value="fav">المفضلة</option>
+        </select>
+        <button id="favFilterBtn" class="icon-btn">☆ المفضلة</button>
+        <label class="import-label">
+          + استيراد
+          <input id="fileImportInput" type="file" accept="audio/*" multiple hidden />
+        </label>
+      </div>
+      <ul id="libraryList" class="track-list"></ul>
+    </section>
+
+    <!-- تبويب البحث والتنزيل الذكي -->
+    <section id="tab-search" class="tab-panel">
+      <div class="search-box">
+        <input id="onlineInput" type="text" placeholder="اكتب اسم النشيد أو الصق رابطاً..." />
+        <button id="searchBtn">بحث / تنزيل</button>
+      </div>
+
+      <div id="fallbackBanner" class="fallback-banner hidden">
+        <p id="fallbackMsg"></p>
+        <div class="fallback-actions">
+          <button id="fallbackSearchBtn">بحث بالاسم المستنتج</button>
+          <label class="import-label">
+            استيراد ملف يدوياً
+            <input id="fallbackImportInput" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <p id="dlStatus" class="status-text">جاهز للبحث والتنزيل المحلي.</p>
+      <ul id="searchResults" class="track-list"></ul>
+    </section>
+  </main>
+
+  <!-- نافذة تعديل البيانات والكلمات -->
+  <div id="metaModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>تعديل البيانات والكلمات</h3>
+      <input id="editTitle" type="text" placeholder="العنوان" />
+      <input id="editArtist" type="text" placeholder="المنشد" />
+      <textarea id="editLyrics" rows="5" placeholder="كلمات النشيد (TXT / LRC)..."></textarea>
+      <div class="modal-actions">
+        <button id="saveMetaBtn">حفظ</button>
+        <button id="closeMetaBtn" class="secondary">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط المشغل السفلي -->
+  <footer class="player-bar">
+    <div class="now-playing">
+      <img id="playerCover" src="" alt="" class="hidden" />
+      <div>
+        <div id="playerTitle">اختر مقطعاً للتشغيل</div>
+        <div id="playerArtist" class="sub">بدون إنترنت</div>
+      </div>
+      <button id="playerFavBtn" class="icon-btn">☆</button>
+      <button id="playerEditBtn" class="icon-btn">✎</button>
+    </div>
+    <input id="seekBar" type="range" min="0" max="100" value="0" />
+    <div class="controls">
+      <button id="prevBtn">⏮</button>
+      <button id="playPauseBtn">▶</button>
+      <button id="nextBtn">⏭</button>
+      <span id="timeDisplay">00:00 / 00:00</span>
+    </div>
+    <audio id="audioEl"></audio>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# بيئات بايثون وملفات البناء المؤقتة
+windows_app/venv/
+windows_app/__pycache__/
+windows_app/build/
+windows_app/dist/
+*.pyc
+*.pyo
+
+# حزم Node.js ومخرجات البناء المحلية لأندرويد
+android_app/node_modules/
+android_app/android/.gradle/
+android_app/android/build/
+android_app/android/app/build/
+android_app/android/local.properties
+android_app/android/capacitor-cordova-android-plugins/build/
+android_app/android/.idea/
+android_app/android/*.iml
+
+# ملفات النظام والمحرر
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

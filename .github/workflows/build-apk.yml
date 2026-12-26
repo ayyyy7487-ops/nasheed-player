@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: بناء ملف APK تلقائياً
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تنزيل كود المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: إعداد Java JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: إعداد Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: تثبيت حزم Capacitor ومزامنة منصة أندرويد
+        working-directory: android_app
+        run: |
+          npm install
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          cp android_overrides/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/java/com/local/nasheedplayer
+          cp android_overrides/MainActivity.java android/app/src/main/java/com/local/nasheedplayer/MainActivity.java
+          npx cap sync android
+
+      - name: منح صلاحية التنفيذ لـ gradlew وبناء ملف APK
+        working-directory: android_app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: رفع ملف APK إلى Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NasheedPlayer-debug-apk
+          path: android_app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: نشر ملف APK في صفحة Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: "مشغل الأناشيد المحلي - أحدث نسخة APK"
+          body: |
+            تم بناء ملف `app-debug.apk` تلقائياً عبر GitHub Actions باستخدام JDK 17 و Android SDK.
+            يمكنك تحميل الملف مباشرة وتثبيته على هاتف أندرويد.
+          files: android_app/android/app/build/outputs/apk/debug/app-debug.apk
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
