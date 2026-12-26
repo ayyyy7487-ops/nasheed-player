@@ -28,9 +28,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: إعداد Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: تثبيت حزم Capacitor ومزامنة منصة أندرويد
         working-directory: android_app
         run: |
